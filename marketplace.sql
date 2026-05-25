@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 07, 2026 at 08:35 AM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.0.28
+-- Waktu pembuatan: 25 Bulan Mei 2026 pada 08.16
+-- Versi server: 10.4.28-MariaDB
+-- Versi PHP: 8.0.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `carts`
+-- Struktur dari tabel `carts`
 --
 
 CREATE TABLE `carts` (
@@ -35,7 +35,7 @@ CREATE TABLE `carts` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `cart_items`
+-- Struktur dari tabel `cart_items`
 --
 
 CREATE TABLE `cart_items` (
@@ -48,7 +48,7 @@ CREATE TABLE `cart_items` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `categories`
+-- Struktur dari tabel `categories`
 --
 
 CREATE TABLE `categories` (
@@ -59,7 +59,7 @@ CREATE TABLE `categories` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `notifications`
+-- Struktur dari tabel `notifications`
 --
 
 CREATE TABLE `notifications` (
@@ -73,7 +73,7 @@ CREATE TABLE `notifications` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `orders`
+-- Struktur dari tabel `orders`
 --
 
 CREATE TABLE `orders` (
@@ -81,13 +81,26 @@ CREATE TABLE `orders` (
   `user_id` int(11) NOT NULL,
   `total_price` decimal(12,2) NOT NULL,
   `status` enum('pending','paid','shipped','completed','cancelled') DEFAULT 'pending',
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `address` text DEFAULT NULL,
+  `payment_method` varchar(50) DEFAULT NULL,
+  `note` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data untuk tabel `orders`
+--
+
+INSERT INTO `orders` (`id`, `user_id`, `total_price`, `status`, `created_at`, `address`, `payment_method`, `note`) VALUES
+(1, 2, 50000.00, 'pending', '2026-05-25 03:56:34', NULL, NULL, NULL),
+(2, 2, 50000.00, 'pending', '2026-05-25 03:58:49', NULL, NULL, NULL),
+(3, 2, 50000.00, 'pending', '2026-05-25 05:28:52', 'VV', 'cod', 'df'),
+(4, 6, 100000.00, 'pending', '2026-05-25 06:05:33', 'KRETEK', 'cod', 'L');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `order_items`
+-- Struktur dari tabel `order_items`
 --
 
 CREATE TABLE `order_items` (
@@ -98,10 +111,20 @@ CREATE TABLE `order_items` (
   `price` decimal(12,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data untuk tabel `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `price`) VALUES
+(1, 1, 4, 1, 50000.00),
+(2, 2, 4, 1, 50000.00),
+(15, 3, 4, 1, 50000.00),
+(16, 4, 4, 2, 50000.00);
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `password_resets`
+-- Struktur dari tabel `password_resets`
 --
 
 CREATE TABLE `password_resets` (
@@ -113,7 +136,7 @@ CREATE TABLE `password_resets` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `password_resets`
+-- Dumping data untuk tabel `password_resets`
 --
 
 INSERT INTO `password_resets` (`id`, `user_id`, `token`, `expires_at`, `created_at`) VALUES
@@ -126,7 +149,7 @@ INSERT INTO `password_resets` (`id`, `user_id`, `token`, `expires_at`, `created_
 -- --------------------------------------------------------
 
 --
--- Table structure for table `payments`
+-- Struktur dari tabel `payments`
 --
 
 CREATE TABLE `payments` (
@@ -140,7 +163,7 @@ CREATE TABLE `payments` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `products`
+-- Struktur dari tabel `products`
 --
 
 CREATE TABLE `products` (
@@ -154,16 +177,18 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `products`
+-- Dumping data untuk tabel `products`
 --
 
 INSERT INTO `products` (`id`, `store_id`, `name`, `description`, `price`, `stock`, `created_at`) VALUES
-(4, 1, 'Coop Design - Elyas Sorban Tenun Premium Syal Muslim Pria Surban Arab Habib Motif Garis Bintik Santri Palestina - Brown', '', 50000.00, 9, '2026-05-04 06:21:36');
+(4, 1, 'Coop Design - Elyas Sorban Tenun Premium Syal Muslim Pria Surban Arab Habib Motif Garis Bintik Santri Palestina - Brown', '', 50000.00, 2, '2026-05-04 06:21:36'),
+(7, 1, '[SUPER PROMO] NIBRAS THOBE 001 GAMIS IKHWAN CASUAL SIMPEL TERBARU 2025 - DARKGREY L', 'Kondisi: Baru\r\nBerat Satuan: 500 g\r\nMin. Beli: 1 Buah\r\nKategori: Gamis Pria\r\nEtalase: Semua Etalase\r\nMaterial Barah Toyobo Mix Saluria\r\n\r\nKain Toyobo adalah jenis kain premium berbahan dasar katun berkualitas tinggi yang berasal dari Jepang, dikenal karena karakteristiknya yang adem, halus, lembut, dan menyerap keringat dengan baik, serta memiliki tampilan sedikit mengilap (glossy) namun tidak menerawang.\r\n\r\nDetail Produk :\r\n\r\n- Variasi Opnaisel\r\n\r\n- Kerah Shanghai\r\n\r\n- Lengan Manset Kancing\r\n\r\n- Saku Sisi\r\n\r\n- Bukaan Kancing\r\n\r\n*Kesesuaian foto dan asli 90 - 100% dipengaruhi faktor cahaya pemotretan, editing dan resolusi cahaya hp masing-masing\r\n\r\n**Kesesuaian standard sizepack dengan asli 1-2cm', 230000.00, 1, '2026-05-25 05:51:53'),
+(8, 1, 'jubah', 'ju', 100000.00, 3, '2026-05-25 06:10:21');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `product_categories`
+-- Struktur dari tabel `product_categories`
 --
 
 CREATE TABLE `product_categories` (
@@ -174,7 +199,7 @@ CREATE TABLE `product_categories` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `product_images`
+-- Struktur dari tabel `product_images`
 --
 
 CREATE TABLE `product_images` (
@@ -184,16 +209,18 @@ CREATE TABLE `product_images` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `product_images`
+-- Dumping data untuk tabel `product_images`
 --
 
 INSERT INTO `product_images` (`id`, `product_id`, `image_url`) VALUES
-(4, 4, '69f83af02d345.jpg');
+(4, 4, '69f83af02d345.jpg'),
+(7, 7, '6a13e379e8f6b.jpeg'),
+(8, 8, '6a13e7cd052f7.jpeg');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `reviews`
+-- Struktur dari tabel `reviews`
 --
 
 CREATE TABLE `reviews` (
@@ -208,7 +235,7 @@ CREATE TABLE `reviews` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `shipments`
+-- Struktur dari tabel `shipments`
 --
 
 CREATE TABLE `shipments` (
@@ -223,7 +250,7 @@ CREATE TABLE `shipments` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `stores`
+-- Struktur dari tabel `stores`
 --
 
 CREATE TABLE `stores` (
@@ -235,7 +262,7 @@ CREATE TABLE `stores` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `stores`
+-- Dumping data untuk tabel `stores`
 --
 
 INSERT INTO `stores` (`id`, `user_id`, `store_name`, `description`, `created_at`) VALUES
@@ -244,7 +271,7 @@ INSERT INTO `stores` (`id`, `user_id`, `store_name`, `description`, `created_at`
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Struktur dari tabel `users`
 --
 
 CREATE TABLE `users` (
@@ -257,7 +284,7 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Dumping data untuk tabel `users`
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `created_at`) VALUES
@@ -265,12 +292,13 @@ INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `created_at`) VA
 (2, 'seller', 'seller@gmail.com', '$2y$10$M3dGzV9k9gtuMv87dF3KBeldVjb1GYapcFKstfks1ssoz/WXnVszC', 'seller', '2026-04-30 03:56:19'),
 (3, 'user', 'user@gmail.com', '$2y$10$/J0kAX0udf42ReMnhZoUb.nSjVd.QakHyXiStUh6vi8Awaqkc.Mji', 'buyer', '2026-04-30 04:01:13'),
 (4, 'Muhammad Nur Alam', 'muhammadnuralam.personal@gmail.com', '$2y$10$lLRO3U9oIsgKiobTTqSoouAZnvqmghr9todz8//IkB9WHXmNtHI.K', 'buyer', '2026-05-04 06:36:26'),
-(5, 'buyyer', 'buyyer1@gmail.com', '$2y$10$OoLh.feSC7/53SvGRboDtuvTZkKEeJddjlsV9bBe9fcWKdHWnnfC6', 'buyer', '2026-05-07 03:50:51');
+(5, 'buyyer', 'buyyer1@gmail.com', '$2y$10$OoLh.feSC7/53SvGRboDtuvTZkKEeJddjlsV9bBe9fcWKdHWnnfC6', 'buyer', '2026-05-07 03:50:51'),
+(6, 'Muhammad Nur Alam', 'nurzzzlam17@gmail.com', '$2y$10$Qmpxa88UbJkU9/0e/w/mr./tfb7rEsFXOknncX3yOZwjul0bWHRJa', 'buyer', '2026-05-25 06:02:55');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `wishlists`
+-- Struktur dari tabel `wishlists`
 --
 
 CREATE TABLE `wishlists` (
@@ -284,14 +312,14 @@ CREATE TABLE `wishlists` (
 --
 
 --
--- Indexes for table `carts`
+-- Indeks untuk tabel `carts`
 --
 ALTER TABLE `carts`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `user_id` (`user_id`);
 
 --
--- Indexes for table `cart_items`
+-- Indeks untuk tabel `cart_items`
 --
 ALTER TABLE `cart_items`
   ADD PRIMARY KEY (`id`),
@@ -299,27 +327,27 @@ ALTER TABLE `cart_items`
   ADD KEY `product_id` (`product_id`);
 
 --
--- Indexes for table `categories`
+-- Indeks untuk tabel `categories`
 --
 ALTER TABLE `categories`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `notifications`
+-- Indeks untuk tabel `notifications`
 --
 ALTER TABLE `notifications`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`);
 
 --
--- Indexes for table `orders`
+-- Indeks untuk tabel `orders`
 --
 ALTER TABLE `orders`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_orders_user_id` (`user_id`);
 
 --
--- Indexes for table `order_items`
+-- Indeks untuk tabel `order_items`
 --
 ALTER TABLE `order_items`
   ADD PRIMARY KEY (`id`),
@@ -327,20 +355,20 @@ ALTER TABLE `order_items`
   ADD KEY `idx_order_items_order_id` (`order_id`);
 
 --
--- Indexes for table `password_resets`
+-- Indeks untuk tabel `password_resets`
 --
 ALTER TABLE `password_resets`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `payments`
+-- Indeks untuk tabel `payments`
 --
 ALTER TABLE `payments`
   ADD PRIMARY KEY (`id`),
   ADD KEY `order_id` (`order_id`);
 
 --
--- Indexes for table `products`
+-- Indeks untuk tabel `products`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`),
@@ -348,21 +376,21 @@ ALTER TABLE `products`
   ADD KEY `idx_products_name` (`name`);
 
 --
--- Indexes for table `product_categories`
+-- Indeks untuk tabel `product_categories`
 --
 ALTER TABLE `product_categories`
   ADD PRIMARY KEY (`product_id`,`category_id`),
   ADD KEY `category_id` (`category_id`);
 
 --
--- Indexes for table `product_images`
+-- Indeks untuk tabel `product_images`
 --
 ALTER TABLE `product_images`
   ADD PRIMARY KEY (`id`),
   ADD KEY `product_id` (`product_id`);
 
 --
--- Indexes for table `reviews`
+-- Indeks untuk tabel `reviews`
 --
 ALTER TABLE `reviews`
   ADD PRIMARY KEY (`id`),
@@ -370,28 +398,28 @@ ALTER TABLE `reviews`
   ADD KEY `product_id` (`product_id`);
 
 --
--- Indexes for table `shipments`
+-- Indeks untuk tabel `shipments`
 --
 ALTER TABLE `shipments`
   ADD PRIMARY KEY (`id`),
   ADD KEY `order_id` (`order_id`);
 
 --
--- Indexes for table `stores`
+-- Indeks untuk tabel `stores`
 --
 ALTER TABLE `stores`
   ADD PRIMARY KEY (`id`),
   ADD KEY `user_id` (`user_id`);
 
 --
--- Indexes for table `users`
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- Indexes for table `wishlists`
+-- Indeks untuk tabel `wishlists`
 --
 ALTER TABLE `wishlists`
   ADD PRIMARY KEY (`id`),
@@ -399,181 +427,181 @@ ALTER TABLE `wishlists`
   ADD KEY `product_id` (`product_id`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
 
 --
--- AUTO_INCREMENT for table `carts`
+-- AUTO_INCREMENT untuk tabel `carts`
 --
 ALTER TABLE `carts`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `cart_items`
+-- AUTO_INCREMENT untuk tabel `cart_items`
 --
 ALTER TABLE `cart_items`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `categories`
+-- AUTO_INCREMENT untuk tabel `categories`
 --
 ALTER TABLE `categories`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `notifications`
+-- AUTO_INCREMENT untuk tabel `notifications`
 --
 ALTER TABLE `notifications`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `orders`
+-- AUTO_INCREMENT untuk tabel `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `order_items`
+-- AUTO_INCREMENT untuk tabel `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
--- AUTO_INCREMENT for table `password_resets`
+-- AUTO_INCREMENT untuk tabel `password_resets`
 --
 ALTER TABLE `password_resets`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
--- AUTO_INCREMENT for table `payments`
+-- AUTO_INCREMENT untuk tabel `payments`
 --
 ALTER TABLE `payments`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `products`
+-- AUTO_INCREMENT untuk tabel `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `product_images`
+-- AUTO_INCREMENT untuk tabel `product_images`
 --
 ALTER TABLE `product_images`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT for table `reviews`
+-- AUTO_INCREMENT untuk tabel `reviews`
 --
 ALTER TABLE `reviews`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `shipments`
+-- AUTO_INCREMENT untuk tabel `shipments`
 --
 ALTER TABLE `shipments`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `stores`
+-- AUTO_INCREMENT untuk tabel `stores`
 --
 ALTER TABLE `stores`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `wishlists`
+-- AUTO_INCREMENT untuk tabel `wishlists`
 --
 ALTER TABLE `wishlists`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- Constraints for dumped tables
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
 --
 
 --
--- Constraints for table `carts`
+-- Ketidakleluasaan untuk tabel `carts`
 --
 ALTER TABLE `carts`
   ADD CONSTRAINT `carts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `cart_items`
+-- Ketidakleluasaan untuk tabel `cart_items`
 --
 ALTER TABLE `cart_items`
   ADD CONSTRAINT `cart_items_ibfk_1` FOREIGN KEY (`cart_id`) REFERENCES `carts` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `cart_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `notifications`
+-- Ketidakleluasaan untuk tabel `notifications`
 --
 ALTER TABLE `notifications`
   ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `orders`
+-- Ketidakleluasaan untuk tabel `orders`
 --
 ALTER TABLE `orders`
   ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `order_items`
+-- Ketidakleluasaan untuk tabel `order_items`
 --
 ALTER TABLE `order_items`
   ADD CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`);
 
 --
--- Constraints for table `payments`
+-- Ketidakleluasaan untuk tabel `payments`
 --
 ALTER TABLE `payments`
   ADD CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `products`
+-- Ketidakleluasaan untuk tabel `products`
 --
 ALTER TABLE `products`
   ADD CONSTRAINT `products_ibfk_1` FOREIGN KEY (`store_id`) REFERENCES `stores` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `product_categories`
+-- Ketidakleluasaan untuk tabel `product_categories`
 --
 ALTER TABLE `product_categories`
   ADD CONSTRAINT `product_categories_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `product_categories_ibfk_2` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `product_images`
+-- Ketidakleluasaan untuk tabel `product_images`
 --
 ALTER TABLE `product_images`
   ADD CONSTRAINT `product_images_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `reviews`
+-- Ketidakleluasaan untuk tabel `reviews`
 --
 ALTER TABLE `reviews`
   ADD CONSTRAINT `reviews_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
   ADD CONSTRAINT `reviews_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `shipments`
+-- Ketidakleluasaan untuk tabel `shipments`
 --
 ALTER TABLE `shipments`
   ADD CONSTRAINT `shipments_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `stores`
+-- Ketidakleluasaan untuk tabel `stores`
 --
 ALTER TABLE `stores`
   ADD CONSTRAINT `stores_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
--- Constraints for table `wishlists`
+-- Ketidakleluasaan untuk tabel `wishlists`
 --
 ALTER TABLE `wishlists`
   ADD CONSTRAINT `wishlists_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
